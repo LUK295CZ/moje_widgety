@@ -36,7 +36,7 @@
             android:textSize="18sp" />
     </LinearLayout>
 
-    <View
+    <ImageView
         android:id="@+id/pruh"
         android:layout_width="match_parent"
         android:layout_height="3dp"

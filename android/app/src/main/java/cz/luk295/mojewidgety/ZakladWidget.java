@@ -9,6 +9,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.widget.RemoteViews;
 
+import org.json.JSONObject;
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -21,10 +23,12 @@ public abstract class ZakladWidget extends AppWidgetProvider {
     static final String ADRESA = "https://luk295cz.github.io/moje_widgety/data/";
     static final String AKCE_OBNOVIT = "cz.luk295.mojewidgety.OBNOVIT";
 
-    /** Název souboru v data/, např. "benzin.txt". */
+    /** Název souboru v data/, např. "benzin.json". */
     abstract String soubor();
     abstract String titulek();
     abstract int barva();
+    /** Převede data ze souboru na text widgetu. */
+    abstract String text(JSONObject d) throws Exception;
     /** Odkaz na aplikaci, která se otevře klepnutím na titulek. */
     abstract String aplikace();
 
@@ -50,7 +54,7 @@ public abstract class ZakladWidget extends AppWidgetProvider {
         new Thread(() -> {
             String text;
             try {
-                text = stahni(ADRESA + soubor() + "?t=" + System.currentTimeMillis());
+                text = text(new JSONObject(stahni(ADRESA + soubor() + "?t=" + System.currentTimeMillis())));
             } catch (Exception e) {
                 text = "Data se nepodařilo načíst. Zkontroluj internet a klepni na ⟳.";
             }
@@ -86,12 +90,7 @@ public abstract class ZakladWidget extends AppWidgetProvider {
         try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {
             StringBuilder sb = new StringBuilder();
             String radek;
-            boolean prvni = true;
-            while ((radek = r.readLine()) != null) {
-                if (prvni) { prvni = false; continue; } // první řádek je nadpis, ten je v titulku
-                if (sb.length() > 0) sb.append('\n');
-                sb.append(radek);
-            }
+            while ((radek = r.readLine()) != null) sb.append(radek).append('\n');
             return sb.toString().trim();
         } finally {
             c.disconnect();

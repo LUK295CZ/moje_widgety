@@ -54,9 +54,10 @@ public abstract class ZakladWidget extends AppWidgetProvider {
         new Thread(() -> {
             String text;
             try {
-                text = text(new JSONObject(stahni(ADRESA + soubor() + "?t=" + System.currentTimeMillis())));
+                text = text(new JSONObject(stahniZnovu(ADRESA + soubor())));
             } catch (Exception e) {
-                text = "Data se nepodařilo načíst. Zkontroluj internet a klepni na ⟳.";
+                text = "Data se nepodařilo načíst. Klepni na ⟳.\n(" + e.getClass().getSimpleName()
+                        + (e.getMessage() != null ? ": " + e.getMessage() : "") + ")";
             }
             for (int id : ids) mgr.updateAppWidget(id, pohled(app, text));
             pr.finish();
@@ -82,11 +83,23 @@ public abstract class ZakladWidget extends AppWidgetProvider {
         return v;
     }
 
+    /** Dva pokusy – po probuzení telefonu bývá síť chvíli nedostupná. */
+    private static String stahniZnovu(String adresa) throws Exception {
+        try {
+            return stahni(adresa + "?t=" + System.currentTimeMillis());
+        } catch (Exception prvni) {
+            Thread.sleep(3000);
+            return stahni(adresa + "?t=" + System.currentTimeMillis());
+        }
+    }
+
     private static String stahni(String adresa) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(adresa).openConnection();
         c.setConnectTimeout(8000);
         c.setReadTimeout(8000);
         c.setUseCaches(false);
+        int kod = c.getResponseCode();
+        if (kod != 200) throw new Exception("server vrátil " + kod);
         try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {
             StringBuilder sb = new StringBuilder();
             String radek;

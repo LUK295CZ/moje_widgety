@@ -1,0 +1,49 @@
+{
+  "id": "/moje_widgety/",
+  "name": "Moje widgety",
+  "short_name": "Moje widgety",
+  "description": "Widgety mých aplikací pro panel widgetů a zamykací obrazovku Windows.",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d2023",
+  "theme_color": "#1d2023",
+  "icons": [
+    { "src": "img/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/app-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "widgets": [
+    {
+      "name": "Benzín dnes",
+      "short_name": "Benzín",
+      "description": "Dnešní ceny benzínu – Tank ONO Jihlava a EuroOil Chotěboř",
+      "tag": "benzin",
+      "template": "benzin",
+      "ms_ac_template": "widgets/benzin.json",
+      "data": "data/benzin.json",
+      "type": "application/json",
+      "screenshots": [{ "src": "img/benzin-shot.png", "sizes": "600x400", "label": "Widget Benzín dnes" }],
+      "icons": [{ "src": "img/benzin-32.png", "sizes": "32x32" }, { "src": "img/benzin-16.png", "sizes": "16x16" }],
+      "auth": false,
+      "update": 3600,
+      "multiple": false
+    },
+    {
+      "name": "Češi na ledě",
+      "short_name": "Hokej",
+      "description": "Výsledky zápasů s českými hokejisty z poslední noci",
+      "tag": "hokej",
+      "template": "hokej",
+      "ms_ac_template": "widgets/hokej.json",
+      "data": "data/hokej.json",
+      "type": "application/json",
+      "screenshots": [{ "src": "img/hokej-shot.png", "sizes": "600x400", "label": "Widget Češi na ledě" }],
+      "icons": [{ "src": "img/hokej-32.png", "sizes": "32x32" }, { "src": "img/hokej-16.png", "sizes": "16x16" }],
+      "auth": false,
+      "update": 3600,
+      "multiple": false
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+ "type": "AdaptiveCard",
+ "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+ "version": "1.5",
+ "body": [
+  {
+   "type": "TextBlock",
+   "text": "${headline}",
+   "weight": "Bolder",
+   "size": "Medium",
+   "wrap": true
+  },
+  {
+   "type": "Container",
+   "$data": "${games}",
+   "spacing": "Small",
+   "items": [
+    {
+     "type": "TextBlock",
+     "text": "${score}",
+     "weight": "Bolder",
+     "size": "Small",
+     "wrap": true
+    },
+    {
+     "type": "TextBlock",
+     "text": "${czechs}",
+     "isSubtle": true,
+     "size": "Small",
+     "spacing": "None",
+     "wrap": true
+    }
+   ]
+  },
+  {
+   "type": "TextBlock",
+   "text": "Dál: ${next}",
+   "wrap": true,
+   "size": "Small",
+   "color": "Accent",
+   "spacing": "Medium"
+  },
+  {
+   "type": "TextBlock",
+   "text": "${period} · aktualizováno ${updated}",
+   "isSubtle": true,
+   "size": "Small",
+   "spacing": "Small",
+   "wrap": true
+  }
+ ],
+ "actions": [
+  {
+   "type": "Action.Execute",
+   "title": "Otevřít aplikaci",
+   "verb": "open"
+  },
+  {
+   "type": "Action.Execute",
+   "title": "Obnovit",
+   "verb": "refresh"
+  }
+ ]
+}

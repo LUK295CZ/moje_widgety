@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moje widgety</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/app-192.png">
+<meta name="theme-color" content="#1d2023">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d6d7d2,#16181a);--panel:light-dark(#ecece8,#202326);--ink:light-dark(#17191b,#ebece8);--mute:light-dark(#555a5f,#a2a8ae);--line:light-dark(#b9bbb5,#33373b)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{background:#1d2023;color:#fff;padding:32px max(5vw,16px)}
+h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.1}
+header p{margin:6px 0 0;color:#b5bbc0}
+main{max-width:900px;margin:0 auto;padding:28px max(5vw,16px)}
+.btn{min-height:44px;padding:0 20px;border-radius:8px;border:0;background:#35d96b;color:#0d1f13;font:600 16px inherit;cursor:pointer;margin-top:16px}
+ol{padding-left:1.3em}ol li{margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card h2{margin:0;padding:12px 16px;color:#fff;font-size:20px}
+.card .b{padding:12px 16px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
+.r:first-child{border-top:0}.r b{white-space:nowrap}
+.m{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Moje widgety</h1>
+  <p>Widgety mých aplikací pro panel widgetů a zamykací obrazovku Windows 11.</p>
+  <button class="btn" id="inst" hidden>Nainstalovat</button>
+</header>
+<main>
+  <h2>Jak widgety dostat na zamykací obrazovku</h2>
+  <ol>
+    <li>Otevři tuhle stránku v prohlížeči <b>Microsoft Edge</b> a nainstaluj ji: tlačítko <b>Nainstalovat</b> nahoře, nebo ikona aplikace vpravo v adresním řádku.</li>
+    <li>Stiskni <b>Win + W</b>, klikni na <b>+</b> (Přidat widgety) a přidej <b>Benzín dnes</b> a <b>Češi na ledě</b>.</li>
+    <li>Otevři <b>Nastavení › Přizpůsobení › Zamykací obrazovka › Widgety</b>, klikni na <b>Přidat widget</b> a vyber je.</li>
+  </ol>
+  <p class="m">Data se aktualizují každé ráno (benzín v 5:00, hokej v 6:00). Widget se obnovuje zhruba každou hodinu, nebo hned tlačítkem Obnovit.</p>
+  <div class="cards" id="cards"></div>
+</main>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let ev=null;const b=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true};
+(async()=>{
+  let h='';
+  try{const d=await (await fetch('data/benzin.json',{cache:'no-store'})).json();
+    h+=`<section class="card"><h2 style="background:#e07a00">Benzín dnes</h2><div class="b"><p class="m" style="margin:0 0 6px">${esc(d.date)}</p>${(d.rows||[]).map(r=>`<div class="r"><span>${esc(r.name)}<br><span class="m">${esc(r.chg)}</span></span><b>${esc(r.price)} Kč</b></div>`).join('')}<p class="m">${esc(d.tip)}</p></div></section>`}catch(e){}
+  try{const d=await (await fetch('data/hokej.json',{cache:'no-store'})).json();
+    h+=`<section class="card"><h2 style="background:#11457e">Češi na ledě</h2><div class="b"><p style="margin:0 0 6px"><b>${esc(d.headline)}</b></p>${(d.games||[]).map(g=>`<div class="r"><span>${esc(g.score)}<br><span class="m">${esc(g.czechs)}</span></span></div>`).join('')}<p class="m">Dál: ${esc(d.next)}</p></div></section>`}catch(e){}
+  document.getElementById('cards').innerHTML=h;
+})();
+}
+</script>
+</body>
+</html>

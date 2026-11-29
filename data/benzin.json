@@ -1,0 +1,27 @@
+{
+ "date": "Ceny ne 29. 11.",
+ "updated": "29. 11. 8:39",
+ "rows": [
+  {
+   "name": "Tank ONO Jihlava · N95",
+   "price": "35,90",
+   "chg": "platí od 25. 11."
+  },
+  {
+   "name": "Tank ONO Jihlava · N98",
+   "price": "37,90",
+   "chg": "platí od 25. 11."
+  },
+  {
+   "name": "EuroOil Chotěboř · N95",
+   "price": "36,90",
+   "chg": "platí od 26. 11."
+  },
+  {
+   "name": "EuroOil Chotěboř · prémiový",
+   "price": "42,80",
+   "chg": "platí od 10. 11. – může být neaktuální"
+  }
+ ],
+ "tip": "Natural 95 je levnější u Tank ONO o 1,00 Kč"
+}

@@ -29,5 +29,11 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_hokej" />
         </receiver>
+        <receiver android:name=".GtaWidget" android:exported="true" android:label="GTA Online týden">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_gta" />
+        </receiver>
     </application>
 </manifest>

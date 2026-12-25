@@ -36,7 +36,7 @@ ol{padding-left:1.3em}ol li{margin-bottom:10px}
   <h2>Jak widgety dostat na zamykací obrazovku</h2>
   <ol>
     <li>Otevři tuhle stránku v prohlížeči <b>Microsoft Edge</b> a nainstaluj ji: tlačítko <b>Nainstalovat</b> nahoře, nebo ikona aplikace vpravo v adresním řádku.</li>
-    <li>Stiskni <b>Win + W</b>, klikni na <b>+</b> (Přidat widgety) a přidej <b>Benzín dnes</b> a <b>Češi na ledě</b>.</li>
+    <li>Stiskni <b>Win + W</b>, klikni na <b>+</b> (Přidat widgety) a přidej <b>Benzín dnes</b>, <b>Češi na ledě</b> a <b>GTA Online týden</b>.</li>
     <li>Otevři <b>Nastavení › Přizpůsobení › Zamykací obrazovka › Widgety</b>, klikni na <b>Přidat widget</b> a vyber je.</li>
   </ol>
   <p class="m">Data se aktualizují každé ráno (benzín v 5:00, hokej v 6:00). Widget se obnovuje zhruba každou hodinu, nebo hned tlačítkem Obnovit.</p>
@@ -55,6 +55,8 @@ b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidd
     h+=`<section class="card"><h2 style="background:#e07a00">Benzín dnes</h2><div class="b"><p class="m" style="margin:0 0 6px">${esc(d.date)}</p>${(d.rows||[]).map(r=>`<div class="r"><span>${esc(r.name)}<br><span class="m">${esc(r.chg)}</span></span><b>${esc(r.price)} Kč</b></div>`).join('')}<p class="m">${esc(d.tip)}</p></div></section>`}catch(e){}
   try{const d=await (await fetch('data/hokej.json',{cache:'no-store'})).json();
     h+=`<section class="card"><h2 style="background:#11457e">Češi na ledě</h2><div class="b"><p style="margin:0 0 6px"><b>${esc(d.headline)}</b></p>${(d.games||[]).map(g=>`<div class="r"><span>${esc(g.score)}<br><span class="m">${esc(g.czechs)}</span></span></div>`).join('')}<p class="m">Dál: ${esc(d.next)}</p></div></section>`}catch(e){}
+  try{const d=await (await fetch('data/gta.json',{cache:'no-store'})).json();
+    h+=`<section class="card"><h2 style="background:#2e8b3a">GTA Online týden</h2><div class="b"><p style="margin:0 0 6px"><b>${esc(d.title)}</b> · ${esc(d.period)}</p><p class="m" style="margin:0 0 6px">${esc(d.challenge)}</p>${(d.lines||[]).map(l=>`<div class="r"><span>${esc(l.t)}</span><b>${esc(l.m)}</b></div>`).join('')}<p class="m">${esc(d.extra)}</p><p class="m">${esc(d.next)}</p></div></section>`}catch(e){}
   document.getElementById('cards').innerHTML=h;
 })();
 }

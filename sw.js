@@ -1,8 +1,9 @@
 // Service worker: vykresluje widgety do panelu widgetů Windows a drží je aktuální.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const APPS = {
   benzin: 'https://claude.ai/artifact/BXjH8tgMzQN6gMwv96KJPS',
-  hokej: 'https://claude.ai/artifact/Uou5mngKUkn2VVX1NTEc8X'
+  hokej: 'https://claude.ai/artifact/Uou5mngKUkn2VVX1NTEc8X',
+  gta: 'https://claude.ai/artifact/TD7gjfvdafNRfyQd5BkUEB'
 };
 
 async function renderWidget(widget) {

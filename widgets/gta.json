@@ -1,0 +1,89 @@
+{
+ "type": "AdaptiveCard",
+ "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+ "version": "1.5",
+ "body": [
+  {
+   "type": "TextBlock",
+   "text": "${title} · ${period}",
+   "weight": "Bolder",
+   "size": "Medium",
+   "wrap": true
+  },
+  {
+   "type": "TextBlock",
+   "text": "${challenge}",
+   "wrap": true,
+   "size": "Small",
+   "spacing": "Small"
+  },
+  {
+   "type": "ColumnSet",
+   "$data": "${lines}",
+   "spacing": "Small",
+   "columns": [
+    {
+     "type": "Column",
+     "width": "auto",
+     "items": [
+      {
+       "type": "TextBlock",
+       "text": "${m}",
+       "weight": "Bolder",
+       "size": "Medium"
+      }
+     ]
+    },
+    {
+     "type": "Column",
+     "width": "stretch",
+     "verticalContentAlignment": "Center",
+     "items": [
+      {
+       "type": "TextBlock",
+       "text": "${t}",
+       "wrap": true,
+       "size": "Small"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "TextBlock",
+   "text": "${extra}",
+   "wrap": true,
+   "size": "Small",
+   "color": "Accent",
+   "spacing": "Medium"
+  },
+  {
+   "type": "TextBlock",
+   "text": "${next}",
+   "wrap": true,
+   "size": "Small",
+   "isSubtle": true,
+   "spacing": "Small"
+  },
+  {
+   "type": "TextBlock",
+   "text": "Aktualizováno ${updated}",
+   "isSubtle": true,
+   "size": "Small",
+   "spacing": "Small",
+   "wrap": true
+  }
+ ],
+ "actions": [
+  {
+   "type": "Action.Execute",
+   "title": "Otevřít aplikaci",
+   "verb": "open"
+  },
+  {
+   "type": "Action.Execute",
+   "title": "Obnovit",
+   "verb": "refresh"
+  }
+ ]
+}

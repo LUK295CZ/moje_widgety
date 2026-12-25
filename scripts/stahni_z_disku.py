@@ -12,6 +12,7 @@ SLOZKA = "1dtonkj8Bcn9zlCH5ufnMqhvrhZlFuiwc"
 WIDGETY = {  # widget -> klíče, které musí soubor obsahovat
     "benzin": ["date", "rows", "updated"],
     "hokej": ["headline", "games", "updated"],
+    "gta": ["title", "lines", "updated"],
 }
 UA = {"User-Agent": "Mozilla/5.0 (moje_widgety sync)"}
 

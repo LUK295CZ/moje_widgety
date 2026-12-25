@@ -1,24 +1,12 @@
 {
- "headline": "Hertl gól, Faksa asistence",
- "period": "so 6:00 – ne 6:00",
- "updated": "29. 11. 10:35",
+ "headline": "Jaškin asistence v KHL",
+ "period": "čt 6:00 – pá 6:00",
+ "updated": "25. 12. 6:01",
  "games": [
   {
-   "score": "NHL · Vegas 6:2 Montreal",
-   "czechs": "Hertl 1+0 · Dobeš 14/19"
-  },
-  {
-   "score": "NHL · Dallas 7:4 Utah",
-   "czechs": "Faksa 0+1"
-  },
-  {
-   "score": "NHL · Los Angeles 5:4 Anaheim",
-   "czechs": "Dostál 26/31"
-  },
-  {
-   "score": "NHL · Philadelphia 1:2 NY Islanders",
-   "czechs": "Palát 0+0"
+   "score": "KHL · Šanghaj 3:4 Dynamo Moskva (sn)",
+   "czechs": "Jaškin 0+1"
   }
  ],
- "next": "Boston – Vancouver dnes 23:00 (Zacha, Hronek)"
+ "next": "Amur – Admiral dnes 10:00 (Šulák)"
 }

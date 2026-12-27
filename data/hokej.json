@@ -1,12 +1,28 @@
 {
- "headline": "Vánoční klid, Šulák 0+0 v KHL",
- "period": "pá 6:00 – so 6:00",
- "updated": "26. 12. 6:32",
+ "headline": "Zacha 2 góly, Čihař 1+3, Chlapík 2+2",
+ "period": "so 6:00 – ne 6:00",
+ "updated": "27. 12. 6:32",
  "games": [
   {
-   "score": "KHL · Amur 2:1 Admiral",
-   "czechs": "Šulák 0+0"
+   "score": "NHL · Boston 5:2 NYI",
+   "czechs": "Zacha 2+0 · Pastrňák 0+2"
+  },
+  {
+   "score": "MS U20 · Česko 8:3 Norsko",
+   "czechs": "Čihař 1+3 · Záhejský 1+2 · Poletín 1+1"
+  },
+  {
+   "score": "ELH · Litvínov 0:7 Sparta",
+   "czechs": "Chlapík 2+2 · Kovář nula"
+  },
+  {
+   "score": "NHL · Nashville 3:1 Detroit",
+   "czechs": "Postava 36/38"
+  },
+  {
+   "score": "NHL · San Jose 2:3 Vegas (live)",
+   "czechs": "Hertl 0+1"
   }
  ],
- "next": "Česko U20 – Norsko dnes 19:00 (MS U20)"
+ "next": "Lotyšsko – Česko U20 dnes 19:00"
 }

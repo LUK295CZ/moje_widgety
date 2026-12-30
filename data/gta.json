@@ -1,26 +1,26 @@
 {
- "title": "Vánoční týden",
- "period": "23. 12. – 29. 12.",
- "challenge": "Výzva: vyhraj pět Snowball Deathmatches (GTA$200 000)",
+ "title": "Silvestr a Nový rok",
+ "period": "30. 12. – 6. 1.",
+ "challenge": "Výzva: dokonči 10 rozvozů pizzy (GTA$200 000)",
  "lines": [
   {
    "m": "5×",
-   "t": "Pizza Deliveries"
+   "t": "Rozvoz pizzy"
   },
   {
    "m": "3×",
-   "t": "Snowball Deathmatches"
+   "t": "Koulovačka (Snowball Deathmatches)"
   },
   {
    "m": "2×",
-   "t": "Cocaine Sell Missions"
+   "t": "Prodej kokainu"
   },
   {
-   "m": "−30 %",
-   "t": "15 aut, mj. Pegassi Tempesta a Pfister Neon"
+   "m": "−50 %",
+   "t": "Widowmaker v Gun Vanu"
   }
  ],
  "extra": "Zdarma: Maibatsu MonstroCiti · Kolo štěstí: Nagasaki Shinobi",
- "next": "Od 30. 12.: Silvestr a Nový rok (výzva s pizzou)",
- "updated": "24. 12. 0:10"
+ "next": "Příští týden zatím neoznámen",
+ "updated": "30. 12. 13:39"
 }

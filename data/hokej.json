@@ -1,28 +1,28 @@
 {
- "headline": "U20 přejela Švýcary, Nečas 1+1, Vladař 32/34",
- "period": "út 6:00 – st 6:00",
- "updated": "30. 12. 6:36",
+ "headline": "Kulich gól, Špaček 1+2, Redlich 2 góly",
+ "period": "st 6:00 – čt 6:00",
+ "updated": "31. 12. 6:32",
  "games": [
   {
-   "score": "MS U20 · Švýcarsko 1:4 Česko",
-   "czechs": "Nestrašil 2+0 · Záhejský 1+0 · Čihař 1+0"
+   "score": "NHL · Florida 4:3 SN Buffalo",
+   "czechs": "Kulich 1+0"
   },
   {
-   "score": "NHL · Colorado 5:3 St. Louis",
-   "czechs": "Nečas 1+1"
+   "score": "NHL · Boston 1:4 Edmonton",
+   "czechs": "Pastrňák 0+0 · Zacha 0+0"
   },
   {
-   "score": "NHL · Utah 5:2 New Jersey",
-   "czechs": "Vejmelka 15/17"
+   "score": "ELH · Hradec 2:5 Sparta",
+   "czechs": "Špaček 1+2 · Blümel 1+0"
   },
   {
-   "score": "NHL · Seattle 3:1 Philadelphia",
-   "czechs": "Vladař 32/34"
+   "score": "ELH · K. Vary 3:2 Brno",
+   "czechs": "Redlich 2+0 · Flek 0+2"
   },
   {
-   "score": "NHL · Montreal 3:4 Columbus",
-   "czechs": "Dobeš 23/27"
+   "score": "Liiga · SaiPa 2:3 SN Lukko",
+   "czechs": "Fridrich 1+0"
   }
  ],
- "next": "Boston – Edmonton 31. 12. 1:30 (Pastrňák, Zacha)"
+ "next": "Česko U20 – Kanada dnes 0:00 (MS juniorů)"
 }

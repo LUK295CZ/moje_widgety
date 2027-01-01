@@ -1,28 +1,28 @@
 {
- "headline": "Kulich gól, Špaček 1+2, Redlich 2 góly",
- "period": "st 6:00 – čt 6:00",
- "updated": "31. 12. 6:32",
+ "headline": "Vejmelka 29/30 v Classicu, Hrabal 29/30",
+ "period": "čt 6:00 – pá 6:00",
+ "updated": "1. 1. 6:32",
  "games": [
   {
-   "score": "NHL · Florida 4:3 SN Buffalo",
-   "czechs": "Kulich 1+0"
+   "score": "NHL · Utah 2:1 Colorado",
+   "czechs": "Vejmelka 29/30 · Nečas 0+1"
   },
   {
-   "score": "NHL · Boston 1:4 Edmonton",
-   "czechs": "Pastrňák 0+0 · Zacha 0+0"
+   "score": "MS U20 · Česko 1:5 Kanada",
+   "czechs": "Tomek 1+0 · Oršulák 48/53"
   },
   {
-   "score": "ELH · Hradec 2:5 Sparta",
-   "czechs": "Špaček 1+2 · Blümel 1+0"
+   "score": "AHL · Tucson 2:1 Colorado",
+   "czechs": "Hrabal 29/30"
   },
   {
-   "score": "ELH · K. Vary 3:2 Brno",
-   "czechs": "Redlich 2+0 · Flek 0+2"
+   "score": "NHL · Detroit 3:5 Carolina",
+   "czechs": "Postava 30/34"
   },
   {
-   "score": "Liiga · SaiPa 2:3 SN Lukko",
-   "czechs": "Fridrich 1+0"
+   "score": "AHL · Coachella 5:2 San Diego",
+   "czechs": "Šalé 1+0 · Suchánek 26/31"
   }
  ],
- "next": "Česko U20 – Kanada dnes 0:00 (MS juniorů)"
+ "next": "Chicago – Boston dnes 21:00 (Pastrňák, Zacha)"
 }
